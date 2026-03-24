@@ -1,0 +1,141 @@
+# QR Code Generator API
+
+A RESTful API service that generates QR codes for various types of content including URLs, text, email, phone numbers, SMS, WiFi credentials, and files.
+
+## Features
+
+- Generate QR codes for multiple content types:
+  - URLs
+  - Plain text
+  - Email addresses
+  - Phone numbers
+  - SMS messages
+  - WiFi credentials
+  - File uploads (PDF/Images)
+- Cloud storage integration with Cloudinary
+- MongoDB database storage
+- Dynamic QR code support
+- Unique short IDs for each QR code
+
+## Tech Stack
+
+- Node.js
+- Express.js
+- MongoDB with Mongoose
+- Cloudinary
+- QRCode library
+- Multer for file uploads
+
+## Project Structure
+
+```
+api/
+├── configrations/
+│   └── cloudinary.js    # Cloudinary configuration
+├── controller/
+│   └── qrController.js  # QR generation logic
+├── model/
+│   └── QrCode.js       # MongoDB schema
+├── routes/
+│   └── qrRoutes.js     # API routes
+├── .env                # Environment variables
+├── main.js            # Server entry point
+└── db.connection.js   # Database connection
+```
+
+## API Endpoints
+
+### Generate QR Code
+```http
+POST /api/qr/generate
+```
+
+Supported content types:
+- URL
+- Text
+- Email
+- Phone
+- SMS
+- WiFi
+
+### Upload File QR Code
+```http
+POST /api/qr/upload
+```
+Supports PDF and image file uploads
+
+## Environment Variables
+
+```env
+PORT=8000
+MONGO_URI=your_mongodb_connection_string
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+FRONTEND_URL=http://localhost:5173
+```
+
+## Installation
+
+1. Clone the repository
+2. Install dependencies:
+```bash
+npm install
+```
+3. Create `.env` file with required environment variables
+4. Start the server:
+```bash
+npm start
+```
+
+## Request Examples
+
+### Generate URL QR Code
+```json
+POST /api/qr/generate
+{
+  "type": "url",
+  "payload": {
+    "url": "https://example.com"
+  },
+  "dynamic": false
+}
+```
+
+### Generate WiFi QR Code
+```json
+POST /api/qr/generate
+{
+  "type": "wifi",
+  "payload": {
+    "ssid": "NetworkName",
+    "password": "NetworkPassword",
+    "encryption": "WPA"
+  }
+}
+```
+
+## Response Format
+
+```json
+{
+  "success": true,
+  "data": {
+    "type": "url",
+    "payload": { ... },
+    "shortId": "uniqueId",
+    "imagePath": "cloudinary_url",
+    "filename": "cloudinary_public_id",
+    "dynamic": false,
+    "redirectTo": "optional_redirect_url"
+  }
+}
+```
+
+## Error Handling
+
+The API returns appropriate HTTP status codes and error messages:
+
+- 200: Success
+- 400: Bad Request
+- 500: Server Error

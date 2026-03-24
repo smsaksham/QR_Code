@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  # 1. This is your backend
+  api:
+    build: ./api       # Tells Docker to look in the 'api' folder
+    ports:
+      - "8000:8000"    # Maps your computer's port 8000 to the container
+    env_file:
+      - ./api/.env     # Loads your MongoDB connection string
+
+  # 2. This is your frontend
+  frontend:
+    build: ./frontend  # Tells Docker to look in the 'frontend' folder
+    ports:
+      - "3000:3000"    # Change this to 5173 if you are using Vite!
+    depends_on:
+      - api            # Tells Docker to start the API before the frontend
